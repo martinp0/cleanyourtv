@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zásady ochrany soukromí — launcher CleanYourTV</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+    .meta, .note, .placeholder { font-size: 0.95rem; }
+    .placeholder { border: 1px solid currentColor; padding: 0.75rem 1rem; }
+    a { word-break: break-all; }
+    nav { margin: 1rem 0 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="privacy-policy-en.html" hreflang="en">English</a>
+    ·
+    <a href="privacy-policy-cs.html" hreflang="cs">Čeština</a>
+  </nav>
+
+  <h1>Zásady ochrany soukromí</h1>
+  <p class="meta">
+    Launcher CleanYourTV pro Android TV (balíček <code>com.gathin.tvhome</code>, sestavení Play).<br>
+    Vydavatel: Martin Pohl.<br>
+    Kontakt: <a href="https://github.com/Gathin23/cleanyourtv">https://github.com/Gathin23/cleanyourtv</a><br>
+    Účinnost: 25. prosince 2026.
+  </p>
+
+  <p class="placeholder">
+    <strong>Zástupný text — e-mail vydavatele.</strong>
+    Tento repozitář neobsahuje e-mailovou adresu vydavatele.
+    Než stránku vystavíte, nahraďte tento rámeček e-mailem, který uvedete v Play Console,
+    nebo rámeček smažte, pokud zveřejníte jen kontakt na GitHubu výše.
+    Adresu si nevymýšlejte.
+  </p>
+
+  <p>
+    Tyto zásady platí jen pro tento launcher. Samostatná telefonní aplikace, která s televizí
+    komunikuje po síti, není tato aplikace a tyto zásady ji nepopisují. Pro tento záznam
+    nepoužívejte <code>https://cleanyour.tv/app/android/privacy</code>.
+  </p>
+
+  <h2>Krátce</h2>
+  <p>
+    Launcher neshromažďuje osobní údaje a neodesílá data z televize.
+    Nemá oprávnění k internetu, účet, reklamu ani analytiku.
+    Nic se neprodává ani nesdílí. Není žádný server, takže data nemá kam dorazit.
+  </p>
+
+  <h2>K čemu sestavení Play v televizi přistupuje</h2>
+  <ul>
+    <li>K aplikacím, které se mohou objevit na domovské obrazovce, aby mohl kreslit dlaždice. Seznam zůstává v televizi.</li>
+    <li>
+      K názvu sítě Wi-Fi, jen když souhlasíte, jako k popisku tlačítka sítě. Název zůstává v televizi.
+      Na Androidu 12 a starším Android pro toto čtení vyžaduje oprávnění k poloze
+      (<code>ACCESS_FINE_LOCATION</code>, uvedené jen do API 32). Launcher nepoužívá GPS a polohu nesdílí.
+      Na Androidu 13 a novějším používá <code>NEARBY_WIFI_DEVICES</code> s příznakem <code>neverForLocation</code>.
+    </li>
+    <li>K tomu, zda je spojení Wi-Fi, Ethernet nebo offline, jako k popisku téhož tlačítka. Nikam se to neposílá.</li>
+  </ul>
+  <p>
+    Sestavení Play neuvádí službu přístupnosti a nežádá o <code>WRITE_SECURE_SETTINGS</code>.
+  </p>
+
+  <h2>Oprávnění v manifestu Play</h2>
+  <ul>
+    <li><code>ACCESS_NETWORK_STATE</code></li>
+    <li><code>ACCESS_WIFI_STATE</code></li>
+    <li><code>ACCESS_FINE_LOCATION</code> (max. SDK 32)</li>
+    <li><code>NEARBY_WIFI_DEVICES</code> (<code>neverForLocation</code>)</li>
+    <li><code>yandex.tv.permission.ACCESS_TV_SOURCE</code> (aktivity HDMI / tuneru na YaOS; na jiných TV se ignoruje)</li>
+  </ul>
+  <p>Není zde oprávnění <code>INTERNET</code> ani <code>QUERY_ALL_PACKAGES</code>.</p>
+
+  <h2>Sdílení</h2>
+  <p>Žádné osobní údaje se neprodávají ani nesdílejí. Nejsou partneři pro reklamu ani analytiku.</p>
+
+  <h2>Uchování a výmaz</h2>
+  <p>
+    Souhlas a volby vzhledu zůstávají v soukromém úložišti aplikace v televizi, dokud toto úložiště
+    nesmažete nebo launcher neodinstalujete. Tím se smažou. Účet ke smazání není.
+  </p>
+
+  <h2>Licence</h2>
+  <p>
+    Launcher je vydán pod licencí MIT.
+    Původní projekt: <a href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a>,
+    copyright (c) 2026 Gathin. Viz soubor <code>LICENSE</code> v repozitáři.
+  </p>
+
+  <h2>Záznam v obchodě</h2>
+  <p>
+    Stejné zásady jsou v aplikaci v nastavení launcheru → Zásady ochrany soukromí.
+    Veřejná HTTPS adresa této stránky, až ji vystavíte, je adresa do Play Console.
+  </p>
+  <p class="placeholder">
+    <strong>Zástupný text — vystavená URL.</strong>
+    Tento repozitář neobsahuje veřejnou HTTPS adresu této stránky.
+    Po vystavení vložte tu adresu do Play Console. Nevkládejte sem vymyšlenou URL.
+  </p>
+</body>
+</html>

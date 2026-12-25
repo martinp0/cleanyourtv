@@ -5,7 +5,9 @@ Launcher CleanYourTV (balíček `com.gathin.tvhome`).
 Vydavatel: Martin Pohl.
 Kontakt: https://github.com/Gathin23/cleanyourtv
 
-Účinnost: 13. listopadu 2026.
+Účinnost: 25. prosince 2026.
+
+Vystavte odpovídající HTML stránku, [privacy-policy-cs.html](privacy-policy-cs.html). Soubor je samostatný a připravený na veřejnou HTTPS adresu.
 
 Tyto zásady platí jen pro tento launcher. Samostatná telefonní aplikace, která s televizí komunikuje po síti, není tato aplikace a tyto zásady ji nepopisují.
 
@@ -19,6 +21,8 @@ Launcher neshromažďuje osobní údaje a neodesílá data z televize. Nemá opr
 - K názvu sítě Wi-Fi, jen když souhlasíte, jako k popisku tlačítka sítě. Název zůstává v televizi. Na Androidu 12 a starším Android pro toto čtení vyžaduje oprávnění k poloze. Launcher nepoužívá GPS a polohu nesdílí. Na Androidu 13 a novějším místo toho používá oprávnění k zařízením Wi-Fi v okolí a toto oprávnění je uvedené tak, že neslouží ke zjištění polohy.
 - K tomu, zda je spojení Wi-Fi, Ethernet nebo offline, jako k popisku téhož tlačítka. Nikam se to neposílá.
 
+Sestavení Play neuvádí službu přístupnosti a nežádá o `WRITE_SECURE_SETTINGS`.
+
 ## Sdílení
 
 Žádné osobní údaje se neprodávají ani nesdílejí. Nejsou partneři pro reklamu ani analytiku.
@@ -26,6 +30,10 @@ Launcher neshromažďuje osobní údaje a neodesílá data z televize. Nemá opr
 ## Uchování a výmaz
 
 Souhlas a volby vzhledu zůstávají v soukromém úložišti aplikace v televizi, dokud toto úložiště nesmažete nebo launcher neodinstalujete. Tím se smažou. Účet ke smazání není.
+
+## Licence
+
+Launcher je vydán pod licencí MIT. Původní projekt: [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv), copyright (c) 2026 Gathin. Viz [`LICENSE`](../LICENSE).
 
 ## Záznam v obchodě
 

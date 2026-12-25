@@ -13,6 +13,14 @@
         android:name="android.hardware.touchscreen"
         android:required="false"
         tools:replace="android:required" />
+    <!-- ACCESS_FINE_LOCATION (max SDK 32, Wi-Fi name only) otherwise implies this hardware as required.
+         Most TVs have no location provider; Play filtering must not hide the listing from them. -->
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
 
     <uses-permission
         android:name="android.permission.WRITE_SECURE_SETTINGS"

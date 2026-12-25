@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy — CleanYourTV launcher</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+    .meta, .note, .placeholder { font-size: 0.95rem; }
+    .placeholder { border: 1px solid currentColor; padding: 0.75rem 1rem; }
+    a { word-break: break-all; }
+    nav { margin: 1rem 0 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="privacy-policy-en.html" hreflang="en">English</a>
+    ·
+    <a href="privacy-policy-cs.html" hreflang="cs">Čeština</a>
+  </nav>
+
+  <h1>Privacy policy</h1>
+  <p class="meta">
+    CleanYourTV launcher for Android TV (package <code>com.gathin.tvhome</code>, Play build).<br>
+    Publisher: Martin Pohl.<br>
+    Contact: <a href="https://github.com/Gathin23/cleanyourtv">https://github.com/Gathin23/cleanyourtv</a><br>
+    Effective date: 25 December 2026.
+  </p>
+
+  <p class="placeholder">
+    <strong>Placeholder — publisher email.</strong>
+    This repository does not contain a publisher email address.
+    Before you host this page, replace this box with the email you will show in Play Console,
+    or delete the box if the GitHub contact above is the only address you will publish.
+    Do not invent an address.
+  </p>
+
+  <p>
+    This policy covers this launcher only. A separate phone app that talks to a TV over the network
+    is not this app and is not described here. Do not reuse
+    <code>https://cleanyour.tv/app/android/privacy</code> for this listing.
+  </p>
+
+  <h2>Short version</h2>
+  <p>
+    The launcher does not collect personal data and does not send data off the TV.
+    It has no internet permission, no account, no advertising and no analytics.
+    Nothing is sold or shared. There is no server, so there is nowhere for the data to be received.
+  </p>
+
+  <h2>What the Play build accesses on the TV</h2>
+  <ul>
+    <li>Apps that can appear on a home screen, so it can draw tiles. The list stays on the TV.</li>
+    <li>
+      The Wi-Fi network name, only if you agree, to label the network button. It stays on the TV.
+      On Android 12 and older, Android requires a location permission for that read
+      (<code>ACCESS_FINE_LOCATION</code>, declared only through API 32). The launcher does not use GPS
+      and does not share a location. On Android 13 and newer it uses
+      <code>NEARBY_WIFI_DEVICES</code> with <code>neverForLocation</code>.
+    </li>
+    <li>Whether the link is Wi-Fi, Ethernet or offline, to label the same button. This is not sent anywhere.</li>
+  </ul>
+  <p>
+    The Play build does not declare an accessibility service and does not request
+    <code>WRITE_SECURE_SETTINGS</code>.
+  </p>
+
+  <h2>Permissions in the Play manifest</h2>
+  <ul>
+    <li><code>ACCESS_NETWORK_STATE</code></li>
+    <li><code>ACCESS_WIFI_STATE</code></li>
+    <li><code>ACCESS_FINE_LOCATION</code> (max SDK 32)</li>
+    <li><code>NEARBY_WIFI_DEVICES</code> (<code>neverForLocation</code>)</li>
+    <li><code>yandex.tv.permission.ACCESS_TV_SOURCE</code> (YaOS HDMI / tuner activities; ignored on other TVs)</li>
+  </ul>
+  <p>There is no <code>INTERNET</code> permission and no <code>QUERY_ALL_PACKAGES</code>.</p>
+
+  <h2>Sharing</h2>
+  <p>No personal data is sold or shared with anyone. There are no advertising or analytics partners.</p>
+
+  <h2>Retention and deletion</h2>
+  <p>
+    Consent and layout choices stay in the app’s private storage on the TV until you clear that storage
+    or uninstall the launcher. That deletes them. There is no account to delete.
+  </p>
+
+  <h2>Licence</h2>
+  <p>
+    The launcher is released under the MIT licence.
+    Original project: <a href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a>,
+    copyright (c) 2026 Gathin. See the repository <code>LICENSE</code> file.
+  </p>
+
+  <h2>Store listing</h2>
+  <p>
+    The same policy is shown in the app under Launcher settings → Privacy policy.
+    The public HTTPS URL of this page, once you host it, is the URL to paste into Play Console.
+  </p>
+  <p class="placeholder">
+    <strong>Placeholder — hosted URL.</strong>
+    This repository does not contain a public HTTPS address for this page.
+    After hosting, put that URL in Play Console. Do not paste a made-up URL here.
+  </p>
+</body>
+</html>

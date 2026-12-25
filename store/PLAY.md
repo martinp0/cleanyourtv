@@ -2,7 +2,7 @@
 
 Verdict: **high risk of rejection** if this package is submitted as a phone app, or as a tool that cleans a TV over ADB. **OK with changes** only for an Android TV listing of the home screen, and only after the remaining items below. This PR does the in-app parts. It does not upload anything.
 
-Assessed 13 November 2026 against the policy pages linked here. The app in this repo is the launcher `com.gathin.tvhome` (versionName 2.8, versionCode 9, minSdk 26, targetSdk 34, compileSdk 34). It is a home screen that runs on the TV. It does not open an ADB connection, does not ship `tools/tv.py`, and does not disable other packages.
+Assessed 13 November 2026 against the policy pages linked here, then rechecked on 25 December 2026 for the Play `play` build. The app in this repo is the launcher `com.gathin.tvhome` (versionName 2.8, versionCode 9, minSdk 26, targetSdk 34, compileSdk 34). It is a home screen that runs on the TV. It does not open an ADB connection, does not ship `tools/tv.py`, and does not disable other packages.
 
 The community phone app at cleanyour.tv/app (`tv.cleanyour.app`) is a different product. It does use ADB over Wi-Fi. It is not this repository and these drafts do not clear it for Play.
 
@@ -17,7 +17,7 @@ The community phone app at cleanyour.tv/app (`tv.cleanyour.app`) is a different 
 | Network | No `INTERNET` permission. No analytics. |
 | TV connection | None. A computer uses ADB separately. The launcher is already on the TV. |
 | Play variant | Build type `play`. Android TV only. `./gradlew bundlePlay` writes the AAB. |
-| Permissions in the Play manifest | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `ACCESS_FINE_LOCATION` (max SDK 32), `NEARBY_WIFI_DEVICES` (`neverForLocation`), `yandex.tv.permission.ACCESS_TV_SOURCE`. No `WRITE_SECURE_SETTINGS`. |
+| Permissions in the Play manifest | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `ACCESS_FINE_LOCATION` (max SDK 32), `NEARBY_WIFI_DEVICES` (`neverForLocation`), `yandex.tv.permission.ACCESS_TV_SOURCE`. No `WRITE_SECURE_SETTINGS`. `android.hardware.location` is declared not required, so the location permission does not hide the listing from TVs without a location provider. |
 | Package visibility | `<queries>` for launchable apps, settings, and a few named packages. Not `QUERY_ALL_PACKAGES`. |
 | Accessibility | Not in the Play variant. `HomeKeyService` and `InputKeyService` stay in the sideload `release` build only. |
 | Signing | `play` uses the same debug signing config as `release`, so a local install works. The upload key stays off this repo. Sign the AAB locally before you upload. |
@@ -64,7 +64,7 @@ Not declared. The manifest uses `<queries>`, which is the narrower method the po
 
 [User Data](https://support.google.com/googleplay/android-developer/answer/10144311), [prominent disclosure](https://support.google.com/googleplay/android-developer/answer/11150561), [prepare your app for review](https://support.google.com/googleplay/android-developer/answer/9859455).
 
-Every app needs a privacy policy URL in Play Console and the policy text in the app, even when it collects nothing. The in-app text is Launcher settings → Privacy policy, and the Wi-Fi question links to it. You still have to **host** [privacy-policy-en.md](privacy-policy-en.md) and paste that URL. Do not reuse https://cleanyour.tv/app/android/privacy — that page describes the other phone app.
+Every app needs a privacy policy URL in Play Console and the policy text in the app, even when it collects nothing. The in-app text is Launcher settings → Privacy policy, and the Wi-Fi question links to it. You still have to **host** [privacy-policy-en.html](privacy-policy-en.html) and paste that URL. Do not reuse https://cleanyour.tv/app/android/privacy — that page describes the other phone app. The HTML marks a publisher email and a hosted URL as placeholders: neither value is in this repository.
 
 The Wi-Fi name is not something a person necessarily expects a home screen to read, so the app asks before reading it. Not now leaves the button as “Wi-Fi”. On Android 13 and newer the location permission is no longer in the installed manifest (`maxSdkVersion="32"`). `NEARBY_WIFI_DEVICES` is declared `neverForLocation`.
 
@@ -96,10 +96,14 @@ Recommendation: do not submit this APK to Galaxy Store. The Play upload is Andro
 
 ## What is still left before upload
 
-1. Host [privacy-policy-en.md](privacy-policy-en.md) at a stable HTTPS URL. Paste it into Play Console. Match the developer name on the account with “Martin Pohl”, or edit the policy.
+The Czech pre-flight list is [PLAY-PREFLIGHT-cs.md](PLAY-PREFLIGHT-cs.md).
+
+1. Host [privacy-policy-en.html](privacy-policy-en.html) at a stable HTTPS URL. Paste it into Play Console. Match the developer name on the account with “Martin Pohl”, or edit the policy. A publisher email is not in this repository: fill the placeholder on the HTML page, or leave GitHub as the only contact.
 2. Run `./gradlew bundlePlay`, then sign that AAB locally with the upload key. Do not commit the key. The debug signature in this repo is only so a local install works.
 3. Create the Play app as Android TV only. Use [listing-en.md](listing-en.md) and [listing-cs.md](listing-cs.md). No phone listing, no debloat claims, no accessibility declaration.
 4. Data safety and content rating from the two drafts. Ads: no. Designed for Families: no.
-5. A pass on a real TV of the Wi-Fi question and Home, with the remote, before relying on the sideload build. The Play screens were checked on an emulator.
-6. Galaxy Store: skip.
-7. The on-device name stays “Home” / “Domů”. The store title in the drafts is CleanYourTV.
+5. Play Console TV banner (1280×720) and screenshots from a real TV. The in-APK banner is 320×180 and does not draw the app name as text.
+6. A pass on a real TV of the Wi-Fi question and Home, with the remote, before relying on the sideload build. The Play screens were checked on an emulator.
+7. Galaxy Store: skip.
+8. The on-device name stays “Home” / “Domů”. The store title in the drafts is CleanYourTV.
+9. Keep `compileSdk` 34 with `targetSdk` 34. A local `compileSdk` 35 trial assembled, but Android Gradle Plugin 8.5.2 is tested only through API 34 and CI installs platform 34.

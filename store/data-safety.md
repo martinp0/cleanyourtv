@@ -11,7 +11,7 @@ Answer the form as follows. If the console later flags a declared permission, us
 | Do you provide a way for users to request that their data be deleted? | Not shown when nothing is collected. There is no account. Uninstall or clear storage deletes the on-device choices. |
 | Ads | No |
 | In-app purchases | No |
-| Privacy policy URL | The HTTPS URL where you host [privacy-policy-en.md](privacy-policy-en.md). Required even though nothing is collected. [User Data](https://support.google.com/googleplay/android-developer/answer/10144311) |
+| Privacy policy URL | The HTTPS URL where you host [privacy-policy-en.html](privacy-policy-en.html). Required even though nothing is collected. [User Data](https://support.google.com/googleplay/android-developer/answer/10144311) |
 
 ## If Play Console ties a permission to the form
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Play Czech copy. Kept in this source set so the sideload release APK stays under the 480 KB gate. -->
+    <string name="store_data_body">Název sítě Wi-Fi na tlačítku sítě. Bez internetu. Android 12 a starší: oprávnění k poloze, bez GPS. Android 13+: zařízení Wi-Fi v okolí, ne poloha. Teď ne: tlačítko říká Wi-Fi.</string>
+    <string name="store_privacy_body">Zásady ochrany soukromí. com.gathin.tvhome. Vydavatel: Martin Pohl. https://github.com/Gathin23/cleanyourtv. Nic se neshromažďuje ani neodesílá z televize. Bez internetu, účtu, reklam, analytiky a serveru. V televizi: seznam aplikací, název Wi-Fi po Souhlasím a typ připojení (Wi-Fi, Ethernet, nebo bez připojení). Neprodává se ani nesdílí. Smazání úložiště nebo odinstalace smaže volby. Účet není.</string>
+</resources>
